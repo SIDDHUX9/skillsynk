@@ -5,9 +5,9 @@ export async function GET() {
   try {
     console.log('Testing Supabase connection...')
     console.log('Environment variables:')
-    console.log('NEXT_PUBLIC_SUPABASE_URL:', process.env.NEXT_PUBLIC_SUPABASE_URL ? '✅ Set' : '❌ Missing')
-    console.log('NEXT_PUBLIC_SUPABASE_ANON_KEY:', process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? '✅ Set' : '❌ Missing')
-    console.log('SUPABASE_SERVICE_ROLE_KEY:', process.env.SUPABASE_SERVICE_ROLE_KEY ? '✅ Set' : '❌ Missing')
+    console.log('SUPABASE_URL:', process.env.SUPABASE_URL ? '✅ Set' : '❌ Missing')
+    console.log('SUPABASE_ANON_KEY:', process.env.SUPABASE_ANON_KEY ? '✅ Set' : '❌ Missing')
+    console.log('SUPABASE_SERVICE_KEY:', process.env.SUPABASE_SERVICE_KEY ? '✅ Set' : '❌ Missing')
     
     // Test basic connection
     const { data, error } = await supabase.from('users').select('count').single()
@@ -19,9 +19,9 @@ export async function GET() {
         error: error.message,
         details: 'The users table does not exist. Please run the database schema setup first.',
         env: {
-          url: process.env.NEXT_PUBLIC_SUPABASE_URL ? '✅ Set' : '❌ Missing',
-          anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? '✅ Set' : '❌ Missing',
-          serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY ? '✅ Set' : '❌ Missing',
+          url: process.env.SUPABASE_URL ? '✅ Set' : '❌ Missing',
+          anonKey: process.env.SUPABASE_ANON_KEY ? '✅ Set' : '❌ Missing',
+          serviceKey: process.env.SUPABASE_SERVICE_KEY ? '✅ Set' : '❌ Missing',
         },
         setupInstructions: {
           step1: 'Go to your Supabase project dashboard',
@@ -32,32 +32,3 @@ export async function GET() {
         }
       })
     }
-    
-    return NextResponse.json({ 
-      success: true, 
-      message: 'Supabase connection successful!',
-      data: data,
-      env: {
-        url: process.env.NEXT_PUBLIC_SUPABASE_URL ? '✅ Set' : '❌ Missing',
-        anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? '✅ Set' : '❌ Missing',
-        serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY ? '✅ Set' : '❌ Missing',
-      },
-      nextSteps: [
-        'Database is properly set up',
-        'You can now test user registration and booking functionality',
-        'Visit http://localhost:3000 to test the application'
-      ]
-    })
-  } catch (error) {
-    console.error('❌ Connection test failed:', error.message)
-    return NextResponse.json({ 
-      success: false, 
-      error: error.message,
-      env: {
-        url: process.env.NEXT_PUBLIC_SUPABASE_URL ? '✅ Set' : '❌ Missing',
-        anonKey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ? '✅ Set' : '❌ Missing',
-        serviceKey: process.env.SUPABASE_SERVICE_ROLE_KEY ? '✅ Set' : '❌ Missing',
-      }
-    })
-  }
-}
