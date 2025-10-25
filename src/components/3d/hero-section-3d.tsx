@@ -52,12 +52,12 @@ interface HeroSection3DProps {
   }>
 }
 
-export function HeroSection3D({ 
-  searchQuery, 
-  setSearchQuery, 
-  selectedCategory, 
-  setSelectedCategory, 
-  categories 
+export function HeroSection3D({
+  searchQuery,
+  setSearchQuery,
+  selectedCategory,
+  setSelectedCategory,
+  categories
 }: HeroSection3DProps) {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -68,7 +68,7 @@ export function HeroSection3D({
           style={{ background: 'transparent' }}
         >
           <PerspectiveCamera makeDefault position={[0, 0, 8]} />
-          
+
           {/* Lighting */}
           <ambientLight intensity={0.4} />
           <pointLight position={[10, 10, 10]} intensity={1} color="#8b5cf6" />
@@ -80,7 +80,7 @@ export function HeroSection3D({
             intensity={0.5}
             color="#ec4899"
           />
-          
+
           <FloatingLogo />
         </Canvas>
       </div>
@@ -95,11 +95,11 @@ export function HeroSection3D({
           >
             <Badge className="mb-6 bg-gradient-to-r from-primary/20 to-primary/10 border-primary/20 backdrop-blur-sm text-sm px-4 py-2" variant="secondary">
               <Sparkles className="w-4 h-4 mr-2" />
-              🏆 Winner of Urban Innovation Hackathon 2024
+              New Features Coming soon
             </Badge>
           </motion.div>
 
-          <motion.h1 
+          <motion.h1
             className="text-5xl md:text-7xl font-bold mb-6 bg-gradient-to-r from-primary via-primary/80 to-primary/60 bg-clip-text text-transparent leading-tight"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -110,18 +110,18 @@ export function HeroSection3D({
             Teach Your Community
           </motion.h1>
 
-          <motion.p 
+          <motion.p
             className="text-xl md:text-2xl text-muted-foreground mb-8 max-w-3xl mx-auto leading-relaxed"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            Discover, book, and pay for micro-lessons and help from verified locals within walking distance. 
+            Discover, book, and pay for micro-lessons and help from verified locals within walking distance.
             Turn your neighborhood into a learning campus.
           </motion.p>
-          
+
           {/* Search Bar */}
-          <motion.div 
+          <motion.div
             className="flex flex-col sm:flex-row gap-4 max-w-3xl mx-auto mb-8"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -144,7 +144,7 @@ export function HeroSection3D({
               />
             </div>
             <motion.div>
-              <motion.button 
+              <motion.button
                 className="h-14 px-8 text-lg hover:scale-105 transition-transform bg-gradient-to-r from-primary to-primary/80 hover:from-primary/90 hover:to-primary/70 shadow-lg rounded-xl text-primary-foreground font-medium"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
@@ -155,7 +155,7 @@ export function HeroSection3D({
           </motion.div>
 
           {/* Category Pills */}
-          <motion.div 
+          <motion.div
             className="flex flex-wrap justify-center gap-3 mb-12"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -165,24 +165,23 @@ export function HeroSection3D({
               const Icon = category.icon
               return (
                 <motion.button
-                    key={category.id}
-                    variant={selectedCategory === category.id ? "default" : "outline"}
-                    size="lg"
-                    onClick={() => setSelectedCategory(category.id)}
-                    className={`flex items-center gap-2 px-6 py-3 rounded-full ${
-                      selectedCategory === category.id 
-                        ? 'bg-gradient-to-r from-primary to-primary/80 shadow-lg' 
-                        : 'bg-background/50 backdrop-blur-sm border-primary/20 hover:border-primary/40'
+                  key={category.id}
+                  variant={selectedCategory === category.id ? "default" : "outline"}
+                  size="lg"
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={`flex items-center gap-2 px-6 py-3 rounded-full ${selectedCategory === category.id
+                    ? 'bg-gradient-to-r from-primary to-primary/80 shadow-lg'
+                    : 'bg-background/50 backdrop-blur-sm border-primary/20 hover:border-primary/40'
                     } transition-all duration-300`}
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.3, delay: 0.1 * index }}
-                  >
-                    <Icon className="w-5 h-5" />
-                    {category.name}
-                  </motion.button>
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.3, delay: 0.1 * index }}
+                >
+                  <Icon className="w-5 h-5" />
+                  {category.name}
+                </motion.button>
               )
             })}
           </motion.div>
